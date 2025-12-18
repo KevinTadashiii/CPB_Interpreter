@@ -1,7 +1,3 @@
-//
-// Created by abay on 03/11/2025.
-//
-
 #include "../include/interpreter.h"
 
 #include <string>

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.31.6)
-project(cpp_brainfuck_interpreter)
+project(CPBInterpreter)
 
 set(CMAKE_CXX_STANDARD 20)
 
@@ -11,6 +11,10 @@ add_executable(cpp_brainfuck_interpreter src/main.cpp
         src/utils/clean_the_code.cpp
         include/utils/clean_the_code.h
         src/interpreter.cpp
-        include/interpreter.h)
+        include/interpreter.h
+        src/utils/is_brainfuck_file_valid.cpp
+        include/utils/is_brainfuck_file_valid.h
+        src/utils/read_file.cpp
+        include/utils/read_file.h)
 
 target_include_directories(cpp_brainfuck_interpreter PRIVATE ${CMAKE_SOURCE_DIR}/include)
