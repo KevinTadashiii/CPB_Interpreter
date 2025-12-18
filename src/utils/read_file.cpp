@@ -7,7 +7,7 @@
 
 using namespace std;
 
-optional<string> read_file(const string& filename) {
+optional<string> read_file(const string &filename) {
     ifstream file(filename);
     if (!file.is_open()) {
         return nullopt;

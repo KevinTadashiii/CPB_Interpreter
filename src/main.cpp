@@ -7,7 +7,7 @@
 
 using namespace std;
 
-int main(int argc, char *argv[]) {
+int main(const int argc, char *argv[]) {
     auto raw_code = open_brainfuck_file(argc, argv);
     if (!raw_code.has_value()) {
         return 1;
@@ -17,7 +17,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    string clean_code = clean_the_code(raw_code);
+    const string clean_code = clean_the_code(raw_code);
 
     interpret(clean_code);
     
