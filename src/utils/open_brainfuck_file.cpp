@@ -8,7 +8,7 @@
 
 using namespace std;
 
-optional<string> open_brainfuck_file(const int argc, char **argv) {
+optional<string> open_brainfuck_file(const int argc, char *argv[]) {
     if (argc <= 1) {
         cerr << "Usage : {program} {brainfuck file}" << endl;
         return nullopt;
