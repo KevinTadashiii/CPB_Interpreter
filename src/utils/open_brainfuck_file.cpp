@@ -1,37 +1,25 @@
 #include "../../include/utils/open_brainfuck_file.h"
+#include "../../include/utils/read_file.h"
 
-#include <fstream>
 #include <iostream>
 #include <ostream>
-#include <sstream>
 #include <string>
+#include <optional>
 
 using namespace std;
 
-string open_brainfuck_file(int argc, char **argv) {
-    if (argc > 1) {
-        string filename = argv[1];
-        ifstream file(filename);
-
-        if (!file.is_open()) {
-            cerr << "Error: Could not open file " << filename << endl;
-            return "";
-        }
-
-        stringstream buffer;
-        buffer << file.rdbuf();
-        return buffer.str();
-
-    } else {
+optional<string> open_brainfuck_file(const int argc, char *argv[]) {
+    if (argc <= 1) {
         cerr << "Usage : {program} {brainfuck file}" << endl;
-        return "";
+        return nullopt;
     }
-}
 
-int is_file_valid(const string &raw_code) {
-    if (raw_code.empty()) {
-        cerr << "No valid Brainfuck code loaded. Exiting program.\n";
-        return 1;
+    optional<string> code = read_file(argv[1]);
+
+    if (!code.has_value()) {
+        cerr << "Error: Could not open file " << argv[1] << endl;
+        return nullopt;
     }
-    return 0;
+
+    return code;
 }

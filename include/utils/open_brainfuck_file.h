@@ -1,7 +1,5 @@
 #pragma once
 #include <string>
+#include <optional>
 
-using namespace std;
-
-string open_brainfuck_file(int argc, char **argv);
-int is_file_valid(const string &raw_code);
+std::optional<std::string> open_brainfuck_file(int argc, char **argv);

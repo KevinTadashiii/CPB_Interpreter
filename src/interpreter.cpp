@@ -1,7 +1,3 @@
-//
-// Created by abay on 03/11/2025.
-//
-
 #include "../include/interpreter.h"
 
 #include <string>
@@ -12,13 +8,13 @@
 using namespace std;
 
 void interpret(const string &clean_code) {
-    int tape[30000] = {0};
+    int tape[30000] = {};
     int pointer = 0;
     int pc = 0;
 
     auto [jump_fwd, jump_bwd] = build_bracket_map(clean_code);
     while (pc < clean_code.length()) {
-        char instr = clean_code[pc];
+        const char instr = clean_code[pc];
 
         if (instr == '>') {
             if (pointer == 30000 - 1) {

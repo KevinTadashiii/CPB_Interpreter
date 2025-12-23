@@ -1,6 +1,5 @@
 #pragma once
 #include <string>
+#include <optional>
 
-using namespace std;
-
-string clean_the_code(string& raw_code);
+std::string clean_the_code(std::optional<std::string> &raw_code);
