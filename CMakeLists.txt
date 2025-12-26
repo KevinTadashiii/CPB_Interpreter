@@ -3,18 +3,30 @@ project(CPBInterpreter)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(cpp_brainfuck_interpreter src/main.cpp
-        include/utils/build_bracket_map.h
-        src/utils/build_bracket_map.cpp
-        src/utils/open_brainfuck_file.cpp
-        include/utils/open_brainfuck_file.h
-        src/utils/clean_the_code.cpp
-        include/utils/clean_the_code.h
+# Source files
+set(SRC_FILES
+        src/main.cpp
         src/interpreter.cpp
-        include/interpreter.h
+        src/utils/build_bracket_map.cpp
+        src/utils/clean_the_code.cpp
         src/utils/is_brainfuck_file_valid.cpp
-        include/utils/is_brainfuck_file_valid.h
         src/utils/read_file.cpp
-        include/utils/read_file.h)
+        src/utils/run_cli.cpp
+)
 
-target_include_directories(cpp_brainfuck_interpreter PRIVATE ${CMAKE_SOURCE_DIR}/include)
+# Header files
+set(HEADER_FILES
+        include/interpreter.h
+        include/utils/build_bracket_map.h
+        include/utils/clean_the_code.h
+        include/utils/is_brainfuck_file_valid.h
+        include/utils/read_file.h
+        include/utils/run_cli.h
+)
+
+add_executable(${PROJECT_NAME} ${SRC_FILES} ${HEADER_FILES})
+
+# Include directories
+target_include_directories(${PROJECT_NAME} PRIVATE
+        ${CMAKE_SOURCE_DIR}/include
+)
